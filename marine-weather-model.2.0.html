@@ -418,7 +418,7 @@ td:first-child { text-align: left; padding-left: 14px; }
     <div id="tab-atmo" class="tc active">
       <div class="sec-head">Modèles atmosphériques</div>
       <table>
-        <thead><tr><th>Modèle</th><th>Synop</th><th>Bateaux</th><th>Bouée</th><th>Radar</th><th>ASCAT</th><th>Radiosonde</th><th>Sat. IR</th><th>/5</th></tr></thead>
+        <thead><tr><th>Modèle</th><th>Observations Terrestres</th><th>Navire</th><th>Bouée</th><th>Radar</th><th>ASCAT</th><th>Radiosonde</th><th>Sat. IR</th><th>/5</th></tr></thead>
         <tbody id="tb-atmo"></tbody>
       </table>
     </div>
@@ -622,8 +622,8 @@ let realDataLoaded = false;  // true dès qu'un fichier de données réelles est
 let realHeader = null;       // { models, nModels, nStations, version, target, ... }
 const recCache = new Map();  // cache d'enregistrements décodés
 const REAL_SENS_TYPE_COUNT = 7;
-// Ordre exact utilisé côté C (enum SensorType) : SYNOP,BATEAU,BOUEE,RADAR,ASCAT,RADIOSONDE,SATIR
-const REAL_SENSOR_TYPE_NAMES = ['Synop','Bateau','Bouée','Radar','ASCAT','Radiosonde','Sat. IR'];
+// Ordre exact utilisé côté C (enum SensorType) : Observations Terrestres,NAVIRE,BOUEE,RADAR,ASCAT,RADIOSONDE,SATIR
+const REAL_SENSOR_TYPE_NAMES = ['Observations Terrestres','Navires','Bouée','Radar','ASCAT','Radiosonde','Sat. IR'];
 // Rayon de liaison (deg) et fiabilité de base par type (mêmes valeurs que gen_points_mer.c)
 const SENS_MAX_R = [2.5, 5.0, 4.0, 3.0, 6.0, 3.5, 7.0];
 const SENS_BASE_REL = [4.2, 3.5, 4.0, 3.2, 3.8, 4.5, 3.0];
@@ -1237,8 +1237,8 @@ map.on('moveend', scheduleRender);
 // STAR POPUP — capteurs réels (ou fictifs en mode démonstration)
 // ══════════════════════════════════════════════
 const SENSOR_TYPES = [
-  { type: 'Synop',      icon: '🏠', maxR: 3.0  },
-  { type: 'Bateau',     icon: '⛵', maxR: 5.0  },
+  { type: 'Observations Terrestres',      icon: '🏠', maxR: 3.0  },
+  { type: 'Navire',     icon: '⛵', maxR: 5.0  },
   { type: 'Bouée',      icon: '🔵', maxR: 4.0  },
   { type: 'ASCAT',      icon: '🛸', maxR: 6.0  },
   { type: 'Radiosonde', icon: '🎈', maxR: 4.0  },
@@ -1257,7 +1257,7 @@ function getFakeSensorsNear(lat, lon) {
   SENSOR_TYPES.forEach((st, ti) => {
     const h1 = Math.sin(seed + ti * 17.3) * 43758.5453;
     const r1 = h1 - Math.floor(h1);
-    const maxCount = st.type === 'Bateau' ? 4 : st.type === 'Bouée' ? 3 : 2;
+    const maxCount = st.type === 'Navire' ? 4 : st.type === 'Bouée' ? 3 : 2;
     const count = r1 < 0.35 ? 0 : Math.floor(r1 * (maxCount + 1));
 
     for (let k = 0; k < count; k++) {
@@ -1505,7 +1505,7 @@ function zoneName(lat, lon) {
   return 'Haute mer';
 }
 
-const ATMO_COLS = ['Synop','Bateau','Bouée','Radar','ASCAT','Radiosonde','Sat. IR'];
+const ATMO_COLS = ['Observations Terrestres','Navire','Bouée','Radar','ASCAT','Radiosonde','Sat. IR'];
 
 function onPointClick(lat, lon) {
   const latS = Math.abs(lat).toFixed(3)+'° '+(lat>=0?'N':'S');
