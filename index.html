@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WeatherScore — Choose the Right Weather Model</title>
+<title>WeatherScore — Choose the Proper Weather Model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="icon" type="image/png" href="facion.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1113,8 +1113,8 @@ footer {
       <div class="stat-icon">◎</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num"><span class="counter" data-target="12" data-suffix="">0</span> <span class="unit">mdl</span></div>
-      <div class="stat-label">NWP Models<br>Evaluated</div>
+      <div class="stat-num"><span class="counter" data-target="24" data-suffix="">0</span> <span class="unit">mdl</span></div>
+      <div class="stat-label">Models<br>Evaluated</div>
       <div class="stat-icon">◈</div>
     </div>
     <div class="stat-card">
@@ -1131,7 +1131,7 @@ footer {
       <div class="stat-label">Moored & Drifting<br>Buoys Integrated</div>
     </div>
     <div class="stat-card reveal reveal-delay-1" style="border: 1px solid var(--border); border-left: none;">
-      <div class="stat-num"><span class="counter" data-target="8" data-suffix="">0</span> <span class="unit">obs</span></div>
+      <div class="stat-num"><span class="counter" data-target="4" data-suffix="">0</span> <span class="unit">obs</span></div>
       <div class="stat-label">Observation Types<br>per Score Computation</div>
     </div>
   </div>
@@ -1418,13 +1418,13 @@ const tickerModels = [
   {name:'AROME', sub:'Météo-France · 1.3km', score:'3.60', color:'#c084fc'},
   {name:'ICON', sub:'DWD · 13km', score:'3.85', color:'#4ade80'},
   {name:'ARPEGE', sub:'Météo-France · 10km', score:'3.03', color:'#fb7185'},
-  {name:'NAVGEM', sub:'US Navy · 37km', score:'2.89', color:'#fbbf24'},
+  {name:'GFS WAVES', sub:'NCEP', score:'2.89', color:'#fbbf24'},
   {name:'GEM', sub:'Environment Canada · 10km', score:'3.41', color:'#34d399'},
   {name:'ACCESS-G', sub:'BOM · 25km', score:'3.22', color:'#f472b6'},
   {name:'ECWAM', sub:'ECMWF Waves · 28km', score:'4.55', color:'#00d4ff'},
   {name:'WW3', sub:'NOAA · 0.5°', score:'3.98', color:'#ff6b35'},
   {name:'GLORYS', sub:'Copernicus · 1/12°', score:'4.31', color:'#c084fc'},
-  {name:'HYCOM', sub:'US Navy · 1/12°', score:'3.77', color:'#4ade80'},
+  {name:'OCAR-ECCO', sub:'Naza · 1/12°', score:'3.77', color:'#4ade80'},
 ];
 const trackEl = document.getElementById('tickerTrack');
 const doubled = [...tickerModels, ...tickerModels];
@@ -1442,7 +1442,7 @@ doubled.forEach(m => {
 });
 
 /* ── Marquee ── */
-const exports = ['Windy','Adrena','Tactics','Simsail','Xygrib','TimeZero','OpenCPN', 'BVS & SPOS','My Route', 'iNavX','Navionics','QtVlm'];
+const exports = ['Windy','Adrena','Tactics','Simsail','Xygrib','TimeZero','OpenCPN', 'BVS & SPOS','My Route','Navionics'];
 const marqueeTrack = document.getElementById('marqueeTrack');
 const doubled2 = [...exports,...exports];
 doubled2.forEach(name => {
