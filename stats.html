@@ -1038,12 +1038,20 @@ async function loadCalcul() {
 function normKey(s) {
   return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 }
-function toDateLoose(v) {
+function toDateLoose(v, asUtc = false) {
   if (v instanceof Date) return isNaN(v) ? null : v;
   if (!v) return null;
   const s = String(v).trim();
-  const fr = s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
-  const d = fr ? new Date(+fr[3], fr[2] - 1, +fr[1], +(fr[4] || 0), +(fr[5] || 0)) : new Date(s.replace(' ', 'T'));
+  // "06/12/26 06h00", "06/12/2026 06:00" ou "2026-12-06 06:00:00"
+  const fr = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})(?:\s+(\d{1,2})[h:](\d{2}))?/);
+  let d;
+  if (fr) {
+    const y = +fr[3] < 100 ? 2000 + +fr[3] : +fr[3];
+    const args = [y, +fr[2] - 1, +fr[1], +(fr[4] || 0), +(fr[5] || 0)];
+    d = asUtc ? new Date(Date.UTC(...args)) : new Date(...args);
+  } else {
+    d = new Date(s.replace(' ', 'T'));
+  }
   return isNaN(d) ? null : d;
 }
 function fmtDateTime(d) {
@@ -1113,7 +1121,7 @@ async function loadTimeline() {
     const rows = tableToRows(await gvizFetch('horodateur'));
     const get = (...keys) => {
       const r = rows.find(row => { const a = normKey(row[0]); return keys.some(k => a.includes(k)); });
-      return r ? toDateLoose(r[1]) : null;
+      return r ? toDateLoose(r[1], true) : null;
     };
     const ev = {
       pnt:   get('bulletin', 'buletin'),        // heure d'issue de la PNT
