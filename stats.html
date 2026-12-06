@@ -397,6 +397,41 @@ tbody tr:last-child td { border-bottom: none; }
 }
 .state-err { color: var(--warm); }
 
+/* ── RANGE SELECTOR ── */
+.range-bar { display:flex; align-items:center; gap:6px; margin:-4px 0 14px; flex-wrap:wrap; }
+.range-label { font-family:var(--font-mono); font-size:10px; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-right:6px; }
+.range-btn { font-family:var(--font-mono); font-size:10px; background:rgba(255,255,255,.03); border:1px solid var(--border); color:rgba(255,255,255,.5); padding:4px 10px; border-radius:3px; cursor:pointer; }
+.range-btn:hover { border-color:rgba(0,212,255,.35); }
+.range-btn.active { background:rgba(0,212,255,.08); border-color:rgba(0,212,255,.4); color:var(--signal); }
+.grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:28px; }
+@media(max-width:1200px){ .grid-5 { grid-template-columns:repeat(3,1fr); } }
+@media(max-width:900px){ .grid-5 { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:560px){ .grid-5 { grid-template-columns:1fr; } }
+
+/* ── TIMELINE (dernier calcul) ── */
+.tl-wrap { padding:16px 20px; }
+.tl-body { position:relative; }
+.tl-lane { display:flex; align-items:center; height:36px; }
+.tl-label { width:120px; flex-shrink:0; font-family:var(--font-mono); font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; }
+.tl-track { position:relative; flex:1; height:100%; border-bottom:1px solid var(--border2); }
+.tl-axis { position:relative; flex:1; height:24px; }
+.tl-axis span { position:absolute; top:4px; transform:translateX(-50%); font-family:var(--font-mono); font-size:9.5px; color:var(--text-dim); white-space:nowrap; }
+.tl-mark { position:absolute; top:50%; width:12px; height:12px; transform:translate(-50%,-50%); border-radius:50%; cursor:pointer; }
+.tl-mark.pnt { background:var(--signal); box-shadow:0 0 8px var(--signal); }
+.tl-mark.calc { background:var(--warm); box-shadow:0 0 8px var(--warm); }
+.tl-mark.now { top:0; bottom:0; width:2px; height:auto; border-radius:0; background:var(--green); transform:translateX(-50%); }
+.tl-range { position:absolute; top:9px; bottom:9px; min-width:4px; background:rgba(0,255,136,.18); border:1px solid rgba(0,255,136,.4); border-radius:2px; cursor:pointer; }
+.tl-tip { display:none; position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--ink2); border:1px solid var(--border); padding:4px 7px; font-family:var(--font-mono); font-size:10px; color:var(--text-mid); border-radius:3px; z-index:5; pointer-events:none; }
+.tl-mark:hover .tl-tip, .tl-range:hover .tl-tip { display:block; }
+.tl-arrow { position:absolute; top:0; bottom:0; width:0; border-left:1px solid var(--signal); box-shadow:0 0 6px var(--signal); display:none; pointer-events:none; }
+.tl-read { margin:10px 0 0 120px; font-family:var(--font-mono); font-size:11px; color:var(--text-mid); min-height:16px; }
+
+/* ── LIENS RAPIDES ── */
+.quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px; }
+.quick-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:16px; border:1px solid var(--border); border-radius:5px; background:rgba(255,255,255,.012); color:#fff; text-decoration:none; font-family:var(--font-mono); font-size:11px; letter-spacing:1px; text-transform:uppercase; transition:border-color .2s, color .2s; }
+.quick-btn:hover { border-color:var(--signal); color:var(--signal); }
+@media(max-width:560px){ .quick-grid { grid-template-columns:repeat(2,1fr); } }
+
 /* ── BOTTOM NAV BAR (identique marine-weather-model.html) ── */
 #bottom-bar {
   height: 40px;
@@ -455,8 +490,16 @@ tbody tr:last-child td { border-bottom: none; }
        SECTION 1 — MACHINE LOCALE (Google Sheet: Serveur Local, 3h glissantes)
   ══════════════════════════════════════════ -->
   <div class="section-label">Machine locale — serveur de calcul <span class="section-sync" id="local-last-sync"></span></div>
+  <div class="range-bar">
+    <span class="range-label">Durée des graphiques</span>
+    <button class="range-btn" data-h="1">1 h</button>
+    <button class="range-btn active" data-h="3">3 h</button>
+    <button class="range-btn" data-h="6">6 h</button>
+    <button class="range-btn" data-h="12">12 h</button>
+    <button class="range-btn" data-h="24">24 h</button>
+  </div>
 
-  <div class="grid-4">
+  <div class="grid-5">
 
     <div class="card accent-warm">
       <div class="card-label">CPU %</div>
@@ -466,7 +509,7 @@ tbody tr:last-child td { border-bottom: none; }
         <div class="gauge-bar"><div class="gauge-fill" id="cpu-bar" style="background:var(--amber); width:0%"></div></div>
         <div class="gauge-labels"><span>0%</span><span>100%</span></div>
       </div>
-      <svg class="sparkline" id="spark-cpu" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
+      <svg class="sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
         <polyline id="spark-cpu-line" stroke="var(--amber)" stroke-width="1.2"/>
       </svg>
     </div>
@@ -479,7 +522,7 @@ tbody tr:last-child td { border-bottom: none; }
         <div class="gauge-bar"><div class="gauge-fill" id="ram-bar" style="background:var(--signal); width:0%"></div></div>
         <div class="gauge-labels"><span>0%</span><span>100%</span></div>
       </div>
-      <svg class="sparkline" id="spark-ram" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
+      <svg class="sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
         <polyline id="spark-ram-line" stroke="var(--signal)" stroke-width="1.2"/>
       </svg>
     </div>
@@ -492,8 +535,21 @@ tbody tr:last-child td { border-bottom: none; }
         <div class="gauge-bar"><div class="gauge-fill" id="disk-bar" style="background:var(--green); width:0%"></div></div>
         <div class="gauge-labels"><span>0%</span><span>100%</span></div>
       </div>
-      <svg class="sparkline" id="spark-disk" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
+      <svg class="sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
         <polyline id="spark-disk-line" stroke="var(--green)" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <div class="card accent-warm">
+      <div class="card-label">Disque dur externe</div>
+      <div class="card-value" id="ext-val" style="color:var(--warm)">—</div>
+      <div class="card-sub" id="ext-sub">en attente de données</div>
+      <div class="gauge-wrap">
+        <div class="gauge-bar"><div class="gauge-fill" id="ext-bar" style="background:var(--warm); width:0%"></div></div>
+        <div class="gauge-labels"><span>0%</span><span>100%</span></div>
+      </div>
+      <svg class="sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
+        <polyline id="spark-ext-line" stroke="var(--warm)" stroke-width="1.2"/>
       </svg>
     </div>
 
@@ -505,13 +561,12 @@ tbody tr:last-child td { border-bottom: none; }
         <div class="gauge-bar"><div class="gauge-fill" id="net-bar" style="background: linear-gradient(90deg,var(--signal2),var(--signal)); width:0%"></div></div>
         <div class="gauge-labels"><span>0</span><span id="net-bar-max">— Ko/s</span></div>
       </div>
-      <svg class="sparkline" id="spark-net" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
+      <svg class="sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" fill="none">
         <polyline id="spark-net-line" stroke="var(--signal)" stroke-width="1.2"/>
       </svg>
     </div>
 
   </div>
-
 
   <!-- ══════════════════════════════════════════
        SECTION 2 — PIPELINE DE DONNÉES (Google Sheet: Calcul)
@@ -553,6 +608,19 @@ tbody tr:last-child td { border-bottom: none; }
   <!-- ══════════════════════════════════════════
        SECTION 3 — SERVICES EXTERNES + GITHUB
   ══════════════════════════════════════════ -->
+  <div class="section-label">Frise du dernier calcul <span class="section-sync">heures des données utilisées · survolez la frise</span></div>
+  <div class="card accent-amber" style="padding:0; margin-bottom:28px">
+    <div id="timeline" class="tl-wrap"><div class="state-msg">Chargement…</div></div>
+  </div>
+
+  <div class="section-label">Accès rapides</div>
+  <div class="quick-grid">
+    <a class="quick-btn" href="https://mail.weatherscore.fr/roundcube/?_task=mail&amp;_mbox=INBOX" target="_blank" rel="noopener">✉ Boîte mail</a>
+    <a class="quick-btn" href="https://supabase.com/dashboard/project/merugolympcngamjukzo/editor/16499?schema=auth" target="_blank" rel="noopener">⛁ Supabase</a>
+    <a class="quick-btn" href="https://github.com/YannKerherve/WeatherScore/actions" target="_blank" rel="noopener">⚙ GitHub Actions</a>
+    <a class="quick-btn" href="https://docs.google.com/spreadsheets/d/1Wkekcsuiz6L5eOJY5lq2tCPHX42eMcXkrBL_l8KhGtY/edit?usp=sharing" target="_blank" rel="noopener">▦ Google Sheet</a>
+  </div>
+
   <div class="section-label">Services externes</div>
 
   <div class="grid-2" style="margin-bottom:28px">
@@ -681,9 +749,17 @@ async function gvizFetch(sheetName) {
   return parsed.table;
 }
 
+function parseGvizDate(s) {
+  const m = /^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/.exec(s);
+  return m ? new Date(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null;
+}
 function tableToRows(table) {
-  // -> tableau 2D de valeurs brutes (null si cellule vide)
-  return (table.rows || []).map(r => (r.c || []).map(c => (c ? c.v : null)));
+  // -> tableau 2D (null si cellule vide) ; les dates Google deviennent des objets Date
+  return (table.rows || []).map(r => (r.c || []).map(c => {
+    if (!c) return null;
+    if (typeof c.v === 'string') { const d = parseGvizDate(c.v); if (d) return d; }
+    return c.v;
+  }));
 }
 
 // ═══════════════════════════════════════════════════
@@ -703,79 +779,98 @@ function populateSpark(id, pts) {
   el.setAttribute('points', points);
 }
 
+let localData = [];      // relevés des dernières 24 h, triés par date
+let localWindowH = 3;    // durée affichée dans les graphiques (choisie par les boutons)
+
 async function loadServerLocal() {
   try {
-    const table = await gvizFetch(SHEET_LOCAL);
-    const rows = tableToRows(table).slice(1); // ligne 0 = en-têtes
-    const cutoff = Date.now() - 3 * 60 * 60 * 1000;
+    const rows = tableToRows(await gvizFetch(SHEET_LOCAL));
+    // Lecture par en-tête (et non par numéro de colonne) : le Sheet peut évoluer
+    const headers = (rows[0] || []).map(normKey);
+    const find = pred => headers.findIndex(pred);
+    const iCpu  = find(h => h.startsWith('cpu') && !h.includes('temp'));
+    const iRam  = find(h => h.startsWith('ram'));
+    const iDisk = find(h => h === 'disque');
+    const iExt  = find(h => h.includes('externe'));
+    const iNet  = find(h => h.includes('reseau'));
+    const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
 
-    const parsed = rows.map(r => {
-      const dateStr = r[0];
-      if (!dateStr) return null;
-      const d = new Date(dateStr.toString().replace(' ', 'T'));
-      if (isNaN(d.getTime())) return null;
-      const cpu  = parseFloat(r[1]);
-      const ram  = parseFloat(r[3]);
-      const disk = parseFloat(r[4]);
-      const netStr = (r[5] || '').toString();
-      const mUp   = netStr.match(/Up:\s*([\d.]+)/i);
-      const mDown = netStr.match(/Down:\s*([\d.]+)/i);
+    localData = rows.slice(1).map(r => {
+      const d = toDateLoose(r[0]);
+      if (!d) return null;
+      const netStr = iNet >= 0 ? String(r[iNet] ?? '') : '';
+      const up = netStr.match(/Up:\s*([\d.]+)/i);
+      const down = netStr.match(/Down:\s*([\d.]+)/i);
       return {
         date: d,
-        cpu: isNaN(cpu) ? null : cpu,
-        ram: isNaN(ram) ? null : ram,
-        disk: isNaN(disk) ? null : disk,
-        up: mUp ? parseFloat(mUp[1]) : 0,
-        down: mDown ? parseFloat(mDown[1]) : 0,
+        cpu:  iCpu  >= 0 ? num(r[iCpu])  : null,
+        ram:  iRam  >= 0 ? num(r[iRam])  : null,
+        disk: iDisk >= 0 ? num(r[iDisk]) : null,
+        ext:  iExt  >= 0 ? num(r[iExt])  : null,
+        up:   up ? parseFloat(up[1]) : 0,
+        down: down ? parseFloat(down[1]) : 0,
       };
-    }).filter(Boolean).filter(p => p.date.getTime() >= cutoff)
-      .sort((a,b) => a.date - b.date);
+    }).filter(Boolean).sort((a, b) => a.date - b.date);
 
-    const syncEl = document.getElementById('local-last-sync');
-    if (parsed.length === 0) {
-      syncEl.textContent = 'aucune donnée sur les 3 dernières heures';
-      ['cpu','ram','disk','net'].forEach(k => {
-        document.getElementById(k + '-val').textContent = '—';
-      });
-      return;
-    }
-
-    const latest = parsed[parsed.length - 1];
-    syncEl.textContent = `${parsed.length} points · dernière lecture il y a ${formatAge(latest.date)}`;
-
-    // CPU
-    document.getElementById('cpu-val').textContent = latest.cpu != null ? latest.cpu.toFixed(1) + ' %' : '—';
-    document.getElementById('cpu-sub').textContent  = 'processeur — ' + parsed.length + ' relevés / 3h';
-    document.getElementById('cpu-bar').style.width  = (latest.cpu || 0) + '%';
-    document.getElementById('cpu-bar').style.background = (latest.cpu||0) > 80 ? 'var(--red)' : (latest.cpu||0) > 60 ? 'var(--amber)' : 'var(--green)';
-    populateSpark('spark-cpu-line', parsed.map(p => p.cpu ?? 0));
-
-    // RAM
-    document.getElementById('ram-val').textContent = latest.ram != null ? latest.ram.toFixed(1) + ' %' : '—';
-    document.getElementById('ram-sub').textContent  = 'mémoire vive — ' + parsed.length + ' relevés / 3h';
-    document.getElementById('ram-bar').style.width  = (latest.ram || 0) + '%';
-    populateSpark('spark-ram-line', parsed.map(p => p.ram ?? 0));
-
-    // Disque
-    document.getElementById('disk-val').textContent = latest.disk != null ? latest.disk.toFixed(1) + ' %' : '—';
-    document.getElementById('disk-sub').textContent  = 'espace GRIB utilisé';
-    document.getElementById('disk-bar').style.width  = (latest.disk || 0) + '%';
-    document.getElementById('disk-bar').style.background = (latest.disk||0) > 90 ? 'var(--red)' : (latest.disk||0) > 75 ? 'var(--amber)' : 'var(--green)';
-    populateSpark('spark-disk-line', parsed.map(p => p.disk ?? 0));
-
-    // Réseau
-    const maxNet = Math.max(1, ...parsed.map(p => Math.max(p.up, p.down)));
-    document.getElementById('net-val').textContent = latest.down.toFixed(2) + ' Ko/s';
-    document.getElementById('net-sub').textContent = `↓ ${latest.down.toFixed(2)} Ko/s · ↑ ${latest.up.toFixed(2)} Ko/s`;
-    document.getElementById('net-bar').style.width = (latest.down / maxNet * 100) + '%';
-    document.getElementById('net-bar-max').textContent = maxNet.toFixed(1) + ' Ko/s (max 3h)';
-    populateSpark('spark-net-line', parsed.map(p => p.down));
-
+    renderLocal();
   } catch (err) {
     console.error('loadServerLocal', err);
     document.getElementById('local-last-sync').textContent = 'erreur de lecture du Google Sheet';
   }
 }
+
+function renderLocal() {
+  const span = localWindowH + 'h';
+  const cutoff = Date.now() - localWindowH * 3600e3;
+  const p = localData.filter(x => x.date.getTime() >= cutoff);
+  const syncEl = document.getElementById('local-last-sync');
+
+  if (!p.length) {
+    syncEl.textContent = `aucune donnée sur les ${span}`;
+    ['cpu', 'ram', 'disk', 'ext'].forEach(k => {
+      document.getElementById(k + '-val').textContent = '—';
+      populateSpark('spark-' + k + '-line', []);
+    });
+    document.getElementById('net-val').textContent = '—';
+    populateSpark('spark-net-line', []);
+    return;
+  }
+
+  const last = p[p.length - 1];
+  syncEl.textContent = `${p.length} points · dernière lecture il y a ${formatAge(last.date)}`;
+
+  const high = (v, hi, warn) => v > hi ? 'var(--red)' : v > warn ? 'var(--amber)' : 'var(--green)';
+  const metrics = [
+    { key: 'cpu',  label: 'processeur',         color: v => high(v, 80, 60) },
+    { key: 'ram',  label: 'mémoire vive',       color: () => 'var(--signal)' },
+    { key: 'disk', label: 'espace GRIB utilisé', color: v => high(v, 90, 75) },
+    { key: 'ext',  label: 'disque dur externe', color: v => high(v, 90, 75) },
+  ];
+  metrics.forEach(m => {
+    const cur = last[m.key];
+    const series = p.map(x => x[m.key]).filter(v => v != null);
+    document.getElementById(m.key + '-val').textContent = cur != null ? cur.toFixed(1) + ' %' : '—';
+    document.getElementById(m.key + '-sub').textContent =
+      series.length ? `${m.label} — ${series.length} relevés / ${span}` : 'aucun relevé sur la période';
+    const bar = document.getElementById(m.key + '-bar');
+    bar.style.width = (cur || 0) + '%';
+    bar.style.background = m.color(cur || 0);
+    populateSpark('spark-' + m.key + '-line', series);
+  });
+
+  const maxNet = Math.max(1, ...p.map(x => Math.max(x.up, x.down)));
+  document.getElementById('net-val').textContent = last.down.toFixed(2) + ' Ko/s';
+  document.getElementById('net-sub').textContent = `↓ ${last.down.toFixed(2)} Ko/s · ↑ ${last.up.toFixed(2)} Ko/s`;
+  document.getElementById('net-bar').style.width = (last.down / maxNet * 100) + '%';
+  document.getElementById('net-bar-max').textContent = maxNet.toFixed(1) + ' Ko/s (max ' + span + ')';
+  populateSpark('spark-net-line', p.map(x => x.down));
+}
+
+document.querySelectorAll('.range-btn').forEach(btn => btn.addEventListener('click', () => {
+  localWindowH = Number(btn.dataset.h);
+  document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderLocal();
+}));
 
 // ═══════════════════════════════════════════════════
 // SECTION 2 — PIPELINE (onglet "Calcul")
@@ -863,7 +958,7 @@ function updateLastRunPill(block) {
   const dateIdx = findCol(block.headerCols, 'date');
   if (dateIdx < 0) { label.textContent = '—'; return; }
   const dates = block.rows.map(r => r[dateIdx]).filter(Boolean)
-    .map(s => new Date(s.toString().replace(' ', 'T'))).filter(d => !isNaN(d));
+    .map(s => toDateLoose(s)).filter(d => !isNaN(d));
   if (dates.length === 0) { label.textContent = '—'; return; }
   label.textContent = formatAge(new Date(Math.max(...dates)));
 }
@@ -920,10 +1015,10 @@ async function loadCalcul() {
     const rows = tableToRows(table);
     const blocks = splitCalculBlocks(rows);
 
-    renderPipelineBlock('pipeline-grib', blocks.grib);
+    renderDownloadBlock('pipeline-grib', blocks.grib);
     updateLastRunPill(blocks.grib);
 
-    renderPipelineBlock('pipeline-obs', blocks.obs);
+    renderDownloadBlock('pipeline-obs', blocks.obs);
 
     renderPipelineBlock('pipeline-calc', blocks.calc);
     updateCalcPill(blocks.calc);
@@ -934,6 +1029,155 @@ async function loadCalcul() {
     ['pipeline-grib','pipeline-obs','pipeline-calc'].forEach(id => {
       document.getElementById(id).innerHTML = '<div class="state-msg state-err" style="padding:18px 0">Erreur de lecture du Google Sheet</div>';
     });
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// OUTILS DATES / TEXTE (Google Sheets renvoie parfois "Date(y,m,d,h,mi,s)")
+// ═══════════════════════════════════════════════════
+function normKey(s) {
+  return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
+function toDateLoose(v) {
+  if (v instanceof Date) return isNaN(v) ? null : v;
+  if (!v) return null;
+  const s = String(v).trim();
+  const fr = s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  const d = fr ? new Date(+fr[3], fr[2] - 1, +fr[1], +(fr[4] || 0), +(fr[5] || 0)) : new Date(s.replace(' ', 'T'));
+  return isNaN(d) ? null : d;
+}
+function fmtDateTime(d) {
+  if (!(d instanceof Date) || isNaN(d)) return null;
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+// ═══════════════════════════════════════════════════
+// PIPELINE — téléchargements GRIB et observations (taille, heure, durée)
+// ═══════════════════════════════════════════════════
+function renderDownloadBlock(containerId, block) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  if (!block || block.rows.length === 0) {
+    c.innerHTML = '<div class="state-msg" style="padding:18px 0">En attente de données — tableau à compléter dans le Google Sheet</div>';
+    return;
+  }
+  const H = block.headerCols;
+  const statIdx = findCol(H, 'statut');
+  const sizeIdx = findCol(H, 'taille');
+  const dateIdx = findCol(H, 'date');
+  const durIdx  = findCol(H, 'temps');
+  const svcIdx  = findCol(H, 'service');
+  const ptsIdx  = findCol(H, 'points');
+
+  block.rows.forEach(row => {
+    const name = row[0] || '—';
+    const state = mapState(statIdx >= 0 ? row[statIdx] : null);
+    const d = dateIdx >= 0 ? row[dateIdx] : null;
+    const dRaw = durIdx >= 0 ? row[durIdx] : null;
+    const dur = dRaw !== null && !(dRaw instanceof Date) && !isNaN(parseFloat(dRaw)) ? parseFloat(dRaw).toFixed(1) + ' s' : null;
+    const nPts = ptsIdx >= 0 ? Number(row[ptsIdx]) : 0;
+    const desc = [
+      svcIdx >= 0 ? row[svcIdx] : null,
+      fmtDateTime(d),
+      dur,
+      nPts > 0 ? nPts + ' pts' : null,
+    ].filter(Boolean).join(' · ') || '—';
+    const size = sizeIdx >= 0 ? String(row[sizeIdx] ?? '').trim() : '';
+    const sizeTxt = /^0(\.0*)?$/.test(size) ? '' : size;
+    const age = d instanceof Date && !isNaN(d) ? formatAge(d) : '—';
+
+    const div = document.createElement('div');
+    div.className = 'pipe-step';
+    div.innerHTML = `
+      <div class="pipe-icon ${state}">${iconSVG(state)}</div>
+      <div class="pipe-info">
+        <div class="pipe-name">${escapeHtml(name)}</div>
+        <div class="pipe-desc">${escapeHtml(desc)}</div>
+      </div>
+      <div class="pipe-meta">
+        ${sizeTxt ? `<div style="color:var(--text-mid)">${escapeHtml(sizeTxt)}</div>` : ''}
+        <div>${escapeHtml(age)}</div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// FRISE — heures de la PNT, des données et du calcul (onglet "horodateur")
+// Aucun téléchargement : on lit seulement les heures enregistrées par le calcul.
+// ═══════════════════════════════════════════════════
+async function loadTimeline() {
+  const host = document.getElementById('timeline');
+  try {
+    const rows = tableToRows(await gvizFetch('horodateur'));
+    const get = (...keys) => {
+      const r = rows.find(row => { const a = normKey(row[0]); return keys.some(k => a.includes(k)); });
+      return r ? toDateLoose(r[1]) : null;
+    };
+    const ev = {
+      pnt:   get('bulletin', 'buletin'),        // heure d'issue de la PNT
+      start: get('debut'),                      // début des heures des données
+      end:   get('fin des heure'),              // fin des heures des données
+      calc:  get('heure du calcul'),            // heure de comparaison / calcul
+    };
+    const now = new Date();
+    const times = Object.values(ev).filter(Boolean).concat([now]).map(d => d.getTime());
+    if (times.length < 2) {
+      host.innerHTML = '<div class="state-msg" style="padding:18px 0">Heures non renseignées dans l\'onglet horodateur</div>';
+      return;
+    }
+    const tMin = Math.min(...times) - 3 * 3600e3;
+    const tMax = Math.max(...times) + 3 * 3600e3;
+    const pct = t => (t - tMin) / (tMax - tMin) * 100;
+    const at = d => pct(d.getTime()).toFixed(3) + '%';
+
+    // graduations : toutes les 3, 6 ou 12 h selon la largeur de la frise
+    const spanH = (tMax - tMin) / 3600e3;
+    const step = spanH > 48 ? 12 : spanH > 24 ? 6 : 3;
+    const t0 = new Date(tMin); t0.setMinutes(0, 0, 0); t0.setHours(Math.ceil(t0.getHours() / step) * step);
+    const ticks = [];
+    for (let t = t0.getTime(); t <= tMax; t += step * 3600e3) if (t >= tMin) ticks.push(t);
+    const axis = ticks.map(t => {
+      const d = new Date(t), p = n => String(n).padStart(2, '0');
+      const label = d.getHours() === 0 ? `${p(d.getDate())}/${p(d.getMonth() + 1)}` : `${p(d.getHours())}h`;
+      return `<span style="left:${pct(t).toFixed(3)}%">${label}</span>`;
+    }).join('');
+
+    const mark = (d, cls, label) => d
+      ? `<div class="tl-mark ${cls}" style="left:${at(d)}"><span class="tl-tip">${escapeHtml(label)}<br>${fmtDateTime(d)}</span></div>` : '';
+    const range = (a, b) => a && b
+      ? `<div class="tl-range" style="left:${at(a)};width:${(pct(b.getTime()) - pct(a.getTime())).toFixed(3)}%"><span class="tl-tip">Heures des données<br>${fmtDateTime(a)} → ${fmtDateTime(b)}</span></div>` : '';
+    const lane = (label, inner) =>
+      `<div class="tl-lane"><div class="tl-label">${label}</div><div class="tl-track">${inner}</div></div>`;
+
+    host.innerHTML = `
+      <div class="tl-body" id="tl-body">
+        ${lane('Issue PNT', mark(ev.pnt, 'pnt', 'Issue de la PNT'))}
+        ${lane('Heures données', range(ev.start, ev.end))}
+        ${lane('Comparaison', mark(ev.calc, 'calc', 'Heure de comparaison') + mark(now, 'now', 'Maintenant'))}
+        <div class="tl-lane"><div class="tl-label"></div><div class="tl-axis">${axis}</div></div>
+        <div class="tl-arrow" id="tl-arrow"></div>
+      </div>
+      <div class="tl-read" id="tl-read">Survolez la frise pour lire une heure</div>`;
+
+    const body = document.getElementById('tl-body');
+    const track = body.querySelector('.tl-track');
+    const arrow = document.getElementById('tl-arrow');
+    const read = document.getElementById('tl-read');
+    body.onpointermove = e => {
+      const tr = track.getBoundingClientRect(), br = body.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (e.clientX - tr.left) / tr.width));
+      const t = new Date(tMin + f * (tMax - tMin));
+      const h = (t.getTime() - now.getTime()) / 3.6e6;
+      arrow.style.display = 'block';
+      arrow.style.left = (tr.left - br.left + f * tr.width) + 'px';
+      read.textContent = `${fmtDateTime(t)} · ${(h >= 0 ? '+' : '') + h.toFixed(1)} h par rapport à maintenant`;
+    };
+    body.onpointerleave = () => { arrow.style.display = 'none'; read.textContent = 'Survolez la frise pour lire une heure'; };
+  } catch (err) {
+    console.error('loadTimeline', err);
+    host.innerHTML = '<div class="state-msg state-err" style="padding:18px 0">Erreur de lecture de l\'onglet horodateur</div>';
   }
 }
 
@@ -1049,12 +1293,14 @@ async function fetchUsers() {
 // INIT + RAFRAÎCHISSEMENT
 // ═══════════════════════════════════════════════════
 loadServerLocal();
+loadTimeline();
 loadCalcul();
 loadGitCommits();
 fetchUsers();
 
 setInterval(loadServerLocal, 60 * 1000);       // 1 min
-setInterval(loadCalcul, 60 * 1000);            // 1 min
+setInterval(loadCalcul, 60 * 1000);
+setInterval(loadTimeline, 60 * 1000);            // 1 min
 setInterval(loadGitCommits, 5 * 60 * 1000);    // 5 min (limite API GitHub non-auth)
 </script>
 </body>
