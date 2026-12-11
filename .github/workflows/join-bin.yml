@@ -1,0 +1,35 @@
+name: Reconstituer points_mer_data.bin
+
+on:
+  push:
+    paths:
+      - "bin/parts/manifest.json"   # déclenché quand le manifest est poussé (dernier envoi)
+  workflow_dispatch:                # lancement manuel possible
+
+permissions:
+  contents: write
+
+concurrency:
+  group: join-bin
+  cancel-in-progress: false
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assembler et vérifier le SHA-256
+        run: python3 join_bin.py bin/parts --dest points_mer_data.bin
+
+      - name: Publier dans la release "latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest points_mer_data.bin --clobber
+          else
+            gh release create latest points_mer_data.bin \
+              --title "points_mer_data (latest)" \
+              --notes "Reconstitué automatiquement depuis bin/parts (commit ${GITHUB_SHA})"
+          fi
