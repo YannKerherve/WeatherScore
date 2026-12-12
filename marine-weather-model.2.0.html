@@ -607,7 +607,7 @@ let allPoints = null;
 // ══════════════════════════════════════════════
 const BIN_BASE = 'https://weatherscore.fr/bin/';
 const POINTS_URL = BIN_BASE + 'points_mer.bin';
-const SCORES_URL = BIN_BASE + 'points_mer_data.bin';
+const SCORES_BASE = 'https://raw.githubusercontent.com/YannKerherve/WeatherScore/main/bin/parts/';
 
 // ══════════════════════════════════════════════
 // DONNÉES RÉELLES (points_mer_data.bin) — capteurs + scores calculés
@@ -688,12 +688,31 @@ function applyParsed(parsed) {
   rebuildModelListsFromHeader();
   if (indexReady) renderPoints();
 }
+async function fetchScoresBuffer() {
+  const mResp = await fetch(SCORES_BASE + 'manifest.json', { cache: 'no-cache' });
+  if (!mResp.ok) throw new Error('manifest HTTP ' + mResp.status);
+  const m = await mResp.json();
 
+  const chunks = [];
+  for (const p of m.parts) {                       // ordre du manifest
+    const r = await fetch(SCORES_BASE + p.name, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('morceau HTTP ' + r.status + ' : ' + p.name);
+    chunks.push(new Uint8Array(await r.arrayBuffer()));
+  }
+  const total = new Uint8Array(chunks.reduce((s, c) => s + c.byteLength, 0));
+  let off = 0;
+  for (const c of chunks) { total.set(c, off); off += c.byteLength; }
+
+  // Vérification du fichier complet (SHA-256 du manifest)
+  const digest = await crypto.subtle.digest('SHA-256', total);
+  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (m.sha256 && hex !== m.sha256) throw new Error('SHA-256 incorrect : fichier incomplet ou mis à jour pendant le chargement');
+
+  return total.buffer;
+}
 async function loadRealData() {
   try {
-    const resp = await fetch(SCORES_URL, { cache: 'no-cache' });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const buf = await resp.arrayBuffer();
+    const buf = await fetchScoresBuffer();
     const parsed = parseDataBuffer(buf);
     applyParsed(parsed);
     console.log('Données réelles chargées :', parsed.nPoints, 'points liés,', parsed.nStations, 'stations,', parsed.nModels, 'modèles :', parsed.models.map(m => m.name).join(', '));
