@@ -1,47 +1,47 @@
 {
   "file": "points_mer_data.bin",
-  "total_size": 161457408,
-  "sha256": "0ec3642118c39fa7822978a0d29288e7102f37d93daa54936573e21497b0b66c",
+  "total_size": 165212610,
+  "sha256": "3c80bff91097429cff1ba3acd65748c0a7a19b71c63596329457278d0c890a84",
   "parts": [
     {
       "name": "points_mer_data.bin.part000",
       "size": 20971520,
-      "sha256": "d015910c67c67cc6ec9c95818b346fe9100ee0a7d8d027b55bee0e55a3c1f78c"
+      "sha256": "566c5fbdf5ab745d6e3f76386f962e6aa17a0afde5e7a9a40c925eda7aad755a"
     },
     {
       "name": "points_mer_data.bin.part001",
       "size": 20971520,
-      "sha256": "402093d6e79c6813abb6c73878791ec32b79a906a1941646ac5df5acd6a697dc"
+      "sha256": "f65e32fd674d4f0b3e9a2fc70e30b40b9a5ed5b915ecf10ad373244b9264bbcd"
     },
     {
       "name": "points_mer_data.bin.part002",
       "size": 20971520,
-      "sha256": "e729ef914cd00c6bee4599ae847786ac1b6cef97b7cf910eff9591f57aa4e772"
+      "sha256": "f8909379fa330b2de9ffb5a03409074a5a83f0db082a24a9e755bbc55755ac58"
     },
     {
       "name": "points_mer_data.bin.part003",
       "size": 20971520,
-      "sha256": "deb2cc466b562ee9c2d9eaff374123f7e4fbcb172461f01db52c06f085b66680"
+      "sha256": "838ea0770003831277a5b00d7c6490c0cb7d88318182444cddb517245a00340a"
     },
     {
       "name": "points_mer_data.bin.part004",
       "size": 20971520,
-      "sha256": "d7bc3a1f0ee8c4fa163710cfb5c51bf6dc40e16b558a9aae9d60dcf7a5cc22ed"
+      "sha256": "1f4f0b9d9c3a6e2ad6c765fa75b70850588ffd45a083b88a6a944c9b6ed3c10e"
     },
     {
       "name": "points_mer_data.bin.part005",
       "size": 20971520,
-      "sha256": "0b6b0ad0220330924a10305909c3b5ee2e28ecac0b7a79a42042dc59fe3d2792"
+      "sha256": "f703d06ae45551386e8c2b1c6e21ded1f46350db837ff129324c7fe01c9bf8d1"
     },
     {
       "name": "points_mer_data.bin.part006",
       "size": 20971520,
-      "sha256": "652c8f97d8bd98f9e8dc8f9452bfa5b1bcad153e83f3b2876d8e78758927a44c"
+      "sha256": "f4df980af2260a94b212f7ed1a4d10aa67e0ae8bcdff64015c25a9fc208154a1"
     },
     {
       "name": "points_mer_data.bin.part007",
-      "size": 14656768,
-      "sha256": "de6dbcb86c0b5e493fcfa28b7b596757324e1524e42a3d1c5790fa796a774198"
+      "size": 18411970,
+      "sha256": "2c397c7e3b9205f798222d76d6d1e4fbd6792847a57e45ce7b7249376e1f1809"
     }
   ]
 }
