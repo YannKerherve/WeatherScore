@@ -1,52 +1,17 @@
 {
   "file": "points_mer_data.bin",
-  "total_size": 171910895,
-  "sha256": "3a170df9dbc6800b44ae60829d7bc98e144ea3c9f2ce57ffac3a708ffd56c289",
+  "total_size": 24019013,
+  "sha256": "a845f1bd6c2f856712da010a2b8d91f0d21f7d3a837cf2a78de2d38e9c86978b",
   "parts": [
     {
       "name": "points_mer_data.bin.part000",
       "size": 20971520,
-      "sha256": "4ed875eb574b770658169eb6635f4ce33b2962229ef3f4811971ec2854af3ffb"
+      "sha256": "e01461ea13f776d2b787a888446923d8211105e4b0aab5e7c30f425ec7f06d35"
     },
     {
       "name": "points_mer_data.bin.part001",
-      "size": 20971520,
-      "sha256": "0f4a2b122d76ec79d1cf53c2ca97ae55543d0731a9cd2fdba655a3b276df5123"
-    },
-    {
-      "name": "points_mer_data.bin.part002",
-      "size": 20971520,
-      "sha256": "528bebde941a19c3d1c6f83b5690142a0cc84777df1c33bdeacf6cd8fc9a48e5"
-    },
-    {
-      "name": "points_mer_data.bin.part003",
-      "size": 20971520,
-      "sha256": "de9d0bd25b4e75962c48a6bf196850b4af51302c75d76756a8d3deebc5b05cd1"
-    },
-    {
-      "name": "points_mer_data.bin.part004",
-      "size": 20971520,
-      "sha256": "8be9b93a9791ee7da4eb49deb4f343344911b8992c6e0497e26e004c10108fe4"
-    },
-    {
-      "name": "points_mer_data.bin.part005",
-      "size": 20971520,
-      "sha256": "2758e8db705729c6591794ab64e83c7048a4570e0e26b7d53800fd7c70442a56"
-    },
-    {
-      "name": "points_mer_data.bin.part006",
-      "size": 20971520,
-      "sha256": "7483184fd1fb56ea6546b0c80d7be3c756d0f1af7d69988a8cb49190d35445d1"
-    },
-    {
-      "name": "points_mer_data.bin.part007",
-      "size": 20971520,
-      "sha256": "657079cf3023f8415cb291289c6aa355dee5b2fef3ab1d5e0477e5077e65a45f"
-    },
-    {
-      "name": "points_mer_data.bin.part008",
-      "size": 4138735,
-      "sha256": "6ea7ea450e9955f277f3ad7ecc25dbef9a6775e88da3eb4f7276e0d0345c5990"
+      "size": 3047493,
+      "sha256": "697f9c3d497b460c77582d5b1c3c59e93a1be78b1c05cb7044667f640ff8d3b4"
     }
   ]
 }
