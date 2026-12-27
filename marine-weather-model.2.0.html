@@ -688,28 +688,40 @@ function applyParsed(parsed) {
   rebuildModelListsFromHeader();
   if (indexReady) renderPoints();
 }
-async function fetchScoresBuffer() {
-  const mResp = await fetch(SCORES_BASE + 'manifest.json', { cache: 'no-cache' });
-  if (!mResp.ok) throw new Error('manifest HTTP ' + mResp.status);
-  const m = await mResp.json();
 
-  const chunks = [];
-  for (const p of m.parts) {                       // ordre du manifest
-    const r = await fetch(SCORES_BASE + p.name, { cache: 'no-cache' });
-    if (!r.ok) throw new Error('morceau HTTP ' + r.status + ' : ' + p.name);
-    chunks.push(new Uint8Array(await r.arrayBuffer()));
+// Réessaie jusqu'à 10 fois sur 503 / 429 / 500 / erreur réseau
+async function fetchWithRetry(url, tries = 10) {
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (r.ok || r.status === 404) return r;     // succès, ou fin des morceaux
+      console.warn(`Essai ${i}/${tries} : HTTP ${r.status} — ${url}`);
+    } catch (e) {
+      console.warn(`Essai ${i}/${tries} : erreur réseau — ${url}`);
+    }
+    if (i < tries) await new Promise(res => setTimeout(res, Math.min(1000 * i, 8000)));
   }
+  throw new Error('échec après ' + tries + ' essais : ' + url);
+}
+
+async function fetchScoresBuffer() {
+  const chunks = [];
+  for (let i = 0; i < 1000; i++) {
+    const name = 'points_mer_data.bin.part' + String(i).padStart(3, '0');
+    const r = await fetchWithRetry(SCORES_BASE + name);
+    if (r.status === 404) break;                  // plus de morceaux
+    chunks.push(new Uint8Array(await r.arrayBuffer()));
+    console.log('Morceau reçu :', name);
+  }
+  if (!chunks.length) throw new Error('aucun morceau trouvé dans ' + SCORES_BASE);
+
   const total = new Uint8Array(chunks.reduce((s, c) => s + c.byteLength, 0));
   let off = 0;
   for (const c of chunks) { total.set(c, off); off += c.byteLength; }
-
-  // Vérification du fichier complet (SHA-256 du manifest)
-  const digest = await crypto.subtle.digest('SHA-256', total);
-  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
-  if (m.sha256 && hex !== m.sha256) throw new Error('SHA-256 incorrect : fichier incomplet ou mis à jour pendant le chargement');
-
   return total.buffer;
 }
+
+  
 async function loadRealData() {
   try {
     const buf = await fetchScoresBuffer();
@@ -717,7 +729,7 @@ async function loadRealData() {
     applyParsed(parsed);
     console.log('Données réelles chargées :', parsed.nPoints, 'points liés,', parsed.nStations, 'stations,', parsed.nModels, 'modèles :', parsed.models.map(m => m.name).join(', '));
   } catch (err) {
-    console.warn('Pas de données réelles (' + SCORES_URL + ') :', err.message, '— mode démonstration (scores fictifs).');
+    console.warn('Pas de données réelles (' + SCORES_BASE + ') :', err.message, '— mode démonstration.');
     realDataLoaded = false;
     setDataBadge(false);
   }
