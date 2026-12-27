@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WeatherScore</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="icon" type="image/png" href="[facion.png](https://weatherscore.fr/facion.png)">
+<link rel="icon" type="image/png" href="facion.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -365,12 +365,12 @@ td:first-child { text-align: left; padding-left: 14px; }
 #data-badge.fake { color: #fbbf24; border-color: #432; }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="[supabase-client.js](https://weatherscore.fr/supabase-client.js)"></script>
+<script src="supabase-client.js"></script>
 </head>
 <body>
 <div id="map"></div>
 
-<img id="map-logo" src="[ENSM.png](https://weatherscore.fr/ENSM.png)" alt="Logo">
+<img id="map-logo" src="ENSM.png" alt="Logo">
 
 <div id="data-badge">Chargement des données…</div>
 
@@ -378,23 +378,23 @@ td:first-child { text-align: left; padding-left: 14px; }
 <div id="menu-overlay" onclick="toggleMenu()"></div>
 <div id="side-menu">
   <button class="menu-close" onclick="toggleMenu()">✕</button>
-  <div class="menu-title"><img src="[facion.png](https://weatherscore.fr/facion.png)" height="30"/> WeatherScore</div>
+  <div class="menu-title"><img src="facion.png" height="30"/> WeatherScore</div>
   <nav class="menu-links">
-    <a href="[welcome.html](https://weatherscore.fr/welcome.html)" class="menu-link">Dashboard</a>
+    <a href="welcome.html" class="menu-link">Dashboard</a>
     <div class="menu-subtitle">Product</div>
-    <a href="[modelmap.html](https://weatherscore.fr/modelmap.html)" class="menu-link">Model map</a>
-    <a href="[liveratting.html](https://weatherscore.fr/liveratting.html)" class="menu-link">Live ratting</a>
-    <a href="[export.html](https://weatherscore.fr/export.html)" class="menu-link">Export</a>
-    <a href="[api.html](https://weatherscore.fr/api.html)" class="menu-link">API</a>
+    <a href="modelmap.html" class="menu-link">Model map</a>
+    <a href="liveratting.html" class="menu-link">Live ratting</a>
+    <a href="export.html" class="menu-link">Export</a>
+    <a href="api.html" class="menu-link">API</a>
     <div class="menu-subtitle">Ressources</div>
-    <a href="[documentation.html](https://weatherscore.fr/documentation.html)" class="menu-link">Documentation</a>
-    <a href="[tutorial.html](https://weatherscore.fr/tutorial.html)" class="menu-link">Tutorial</a>
-    <a href="[methodology.html](https://weatherscore.fr/methodology.html)" class="menu-link">Methodology</a>
+    <a href="documentation.html" class="menu-link">Documentation</a>
+    <a href="tutorial.html" class="menu-link">Tutorial</a>
+    <a href="methodology.html" class="menu-link">Methodology</a>
     <div class="menu-subtitle">Company</div>
-    <a href="[company.html](https://weatherscore.fr/company.html)" class="menu-link">Partners</a>
-    <a href="[company.html](https://weatherscore.fr/company.html)" class="menu-link">Credits</a>
-    <a href="[company.html](https://weatherscore.fr/company.html)" class="menu-link">Contact</a>
-    <a href="[company.html](https://weatherscore.fr/company.html)" class="menu-link">Privacy</a>
+    <a href="company.html" class="menu-link">Partners</a>
+    <a href="company.html" class="menu-link">Credits</a>
+    <a href="company.html" class="menu-link">Contact</a>
+    <a href="company.html" class="menu-link">Privacy</a>
   </nav>
 </div>
 
@@ -561,7 +561,7 @@ td:first-child { text-align: left; padding-left: 14px; }
     <span id="zoom-level">z3</span>
     <button class="zoom-btn" onclick="map.zoomOut()">−</button>
     <div class="bar-sep"></div>
-    <a class="bar-btn user-btn" href="[welcome.html](https://weatherscore.fr/welcome.html)" title="Retour à l'accueil"><img src="[Av.png](https://weatherscore.fr/Av.png)" alt=""><span id="user-name">Accueil</span></a>
+    <a class="bar-btn user-btn" href="welcome.html" title="Retour à l'accueil"><img src="Av.png" alt=""><span id="user-name">Accueil</span></a>
   </div>
 </div>
 
